@@ -1,6 +1,6 @@
 {
  "ok": true,
- "updatedAt": "2026-11-27 12:30",
+ "updatedAt": "2026-11-27 20:10",
  "summary": {
   "total": 236,
   "scie": 148,
@@ -13,7 +13,7 @@
   "corresponding": 106,
   "scieSSCI": 151,
   "withAbstract": 218,
-  "withVideo": 1
+  "withVideo": 3
  },
  "years": [
   {
@@ -133,7 +133,9 @@
    "pages": "",
    "note": "Journal Indexes(2026-11-02 기준) Web of Science SCIE 확인",
    "abstract": "This multi-center retrospective study investigated associations between a 4-month Korean medicine (KM) home-visit program and pain, behavioral and psychological symptoms of dementia (BPSD), cognitive function, and caregiver burden in 92 patients with cognitive impairment (Global Deterioration Scale stages 2-5) assessed at baseline, 2 months, and 4 months. Complete case analysis was the primary analytical approach. Significant improvements were observed in Pain Assessment in Advanced Dementia: median 4 to 2, p < 0.001) and neuropsychiatric symptom severity (Neuropsychiatric Inventory Questionnaire: 3 to 2, p = 0.006). While Mini-Mental State Examination for Dementia Screening remained stable; the Clock Drawing Test showed a non-significant trend toward improvement (p = 0.098). Caregiver burden (12-item Zarit Burden Interview [ZBI-12]) showed a non-significant trend toward reduction (p = 0.074). Subgroup analyses showed exploratory within-group signals for ZBI-12 (mild cognitive impairment group) and CDT (dementia group); between-group differences were not significant. Improvements in BPSD severity strongly correlated with reduced caregiver distress (rho = 0.721, p < 0.001). A 4-month KM home-visit program was associated with significant reductions in pain and BPSD, with stable cognitive outcomes. These hypothesis-generating findings support integrating KM services into community-based dementia care and the design of future controlled trials.",
-   "studyType": "임상시험·관찰연구"
+   "studyType": "임상시험·관찰연구",
+   "youtubeKo": "https://youtube.com/shorts/LEQIBBzKGCI",
+   "youtubeEn": "https://youtube.com/shorts/hM2OOE-fWJ0"
   },
   {
    "id": "SNRP008",
@@ -152,7 +154,9 @@
    "pages": "1357-1374",
    "note": "",
    "abstract": "INTRODUCTION: Pharmacopuncture, which combines traditional acupuncture with herbal medicine, may offer synergic therapeutic effects for insomnia management; however, evidence on its economic value remains limited. This study evaluates the cost-effectiveness of pharmacopuncture for insomnia disorder compared with other acupuncture modalities in South Korea. METHODS: Two Markov models were developed from a healthcare system perspective to assess the short- and long-term cost-effectiveness of pharmacopuncture. The models included four levels of insomnia severity based on the Insomnia Severity Index (ISI). Transition probabilities, medical costs, and utility weights were derived from a pragmatic randomized controlled trial (KCT0006803). A 4-week cycle length was applied to stimulate 100 participants with moderate-to-severe insomnia. The short- and long-term models employed 8- and 24-week time horizons, respectively. Effective outcomes included the proportion of remission (ISI < 8) and quality-adjusted life-years (QALYs). RESULTS: Pharmacopuncture incurred an incremental cost of KRW 368,000 (USD 270) per additional remission achieved over 8 weeks. Long-term analysis showed an incremental cost-effectiveness ratio of KRW 16,940,000 (USD 12,600) per QALY. Sensitivity analyses revealed that cost-effectiveness was sensitive to pharmacopuncture pricing. CONCLUSION: Pharmacopuncture can be considered cost-effective if decision-makers accept an additional cost of KRW 400,000 (approximately USD 280) per responder over 2 months. At a willingness-to-pay threshold of KRW 27,660,000 (approximately USD 21,740), pharmacopuncture is a cost-effective option for managing insomnia compared with other acupuncture modalities. Pharmacopuncture combines acupuncture with herbal medicine and is commonly used to treat insomnia in Korea, but is not currently covered by the National Health Insurance. We conducted a clinical trial to compare pharmacopuncture with acupuncture and electroacupuncture, which are covered by insurance. We also evaluated whether pharmacopuncture provides good value for money by analyzing its costs and health effects. Pharmacopuncture led to additional costs of about USD 270 per extra patient who achieved remission over 8 weeks and USD 12,600 per quality-adjusted life year (QALY) gained over 6 months. Based on a commonly used threshold in Korea (USD 21,740 per QALY), pharmacopuncture is likely to be a cost-effective treatment compared with other acupuncture therapies. These findings suggest that pharmacopuncture could be considered for future insurance coverage, while further research may help confirm its value in broader populations.",
-   "studyType": "임상시험·관찰연구"
+   "studyType": "임상시험·관찰연구",
+   "youtubeKo": "https://youtube.com/shorts/GJQl2gqVQYw",
+   "youtubeEn": "https://youtube.com/shorts/Wd36Zcdn0dI"
   },
   {
    "id": "SNRP009",
