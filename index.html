@@ -480,12 +480,15 @@
   }
 
   /* ---------- 상단 집계 ---------- */
+  var statsDrawn = false;
   function paintStats() {
     var s = data.summary || {};
-    countUp($('stTotal'), s.total || 0);
-    countUp($('stScie'), s.scieSSCI || 0);
-    countUp($('stKci'), s.kci || 0);
-    countUp($('stYear'), s.thisYear || 0);
+    var put = statsDrawn ? function (el, v) { el.textContent = String(v || 0); } : countUp;
+    put($('stTotal'), s.total || 0);
+    put($('stScie'), s.scieSSCI || 0);
+    put($('stKci'), s.kci || 0);
+    put($('stYear'), s.thisYear || 0);
+    statsDrawn = true;
     $('hintScie').textContent = 'SCIE ' + (s.scie || 0) + ' · SSCI ' + (s.ssci || 0) + ' · ESCI ' + (s.esci || 0);
     $('hintYear').textContent = new Date().getFullYear() + '년';
   }
