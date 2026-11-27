@@ -1,6 +1,6 @@
 {
  "ok": true,
- "updatedAt": "2026-11-27 11:18",
+ "updatedAt": "2026-11-27 12:30",
  "summary": {
   "total": 236,
   "scie": 148,
@@ -12,7 +12,8 @@
   "firstAuthor": 137,
   "corresponding": 106,
   "scieSSCI": 151,
-  "withAbstract": 218
+  "withAbstract": 218,
+  "withVideo": 1
  },
  "years": [
   {
@@ -436,7 +437,9 @@
    "pages": "117560",
    "note": "Web of Science SCIE 및 SSCI 동시 등재(Journal Indexes 2026-11-02)",
    "abstract": "STUDY OBJECTIVES: Residential interfloor noise is an urban stressor with unknown neurobiological effects on sleep and mood. This study aimed to elucidate the effects of interfloor noise on sleep architecture, affective behavior, and molecular biomarkers using a mouse model. METHODS: The post-exposure sleep-wake states of male C57BL/6 mice exposed to simulated interfloor noise (70-100 dB) for 12 h daily for 7 days were monitored via piezoelectric sensing, which was followed by behavioral tests for anxiety- and depression-like phenotypes. Molecular analyses were performed to quantify neuroendocrine, neuroinflammatory, neurotransmitter, and synaptic plasticity markers in the hypothalamus and hippocampus. Exploratory hippocampal RNA-seq was used to assess transcriptomic alterations. RESULTS: Seven days of interfloor noise exposure induced sleep fragmentation (increased bout frequency and shortened duration) and selectively reduced REM sleep while preserving total and NREM sleep. Mice exposed to interfloor noise exhibited anxiety-like behaviors and behavioral despair, and molecularly, they had increased hypothalamic cytokines (tumor necrosis factor-α, interleukin-6, and interleukin-1β) and decreased serum corticosterone. Interfloor noise induced hypothalamic orexin-serotonin dysregulation, increased hippocampal GABAergic signaling, and reduced hippocampal HTR1A, HTR2A, BDNF, PSD95, and p-ERK expression. Hypothalamic markers were correlated with sleep disruption, whereas hippocampal markers were correlated with anxiety. RNA-seq revealed the upregulation of Hif3a and oxygen response transcriptomic changes, indicating an additional hippocampal stress response. CONCLUSION: The 7-day interfloor noise paradigm provides a valid mouse model for REM sleep disruption, fragmentation, and mood deficits. This study offers a platform for future mechanistic and interventional studies of interfloor noise-induced disorders.",
-   "studyType": "기초·동물실험"
+   "studyType": "기초·동물실험",
+   "youtubeKo": "https://youtube.com/shorts/4VO_odVEpLs",
+   "youtubeEn": "https://youtube.com/shorts/cd3dw8Kie7c"
   },
   {
    "id": "SNRP014",
