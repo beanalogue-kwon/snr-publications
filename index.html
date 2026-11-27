@@ -331,13 +331,13 @@
 
   function onData(payload) {
     if (!isPayload(payload)) { renderError('데이터 형식이 올바르지 않습니다.'); return; }
+    if (payload.updatedAt) $('updated').textContent = '데이터 기준 ' + payload.updatedAt;
     if (data && signature(payload) === signature(data)) return;   // 내용 변화 없음 → 다시 그리지 않음
     data = payload;
     paintStats();
     paintChips();
     syncChips();
     paint();
-    if (payload.updatedAt) $('updated').textContent = '데이터 기준 ' + payload.updatedAt;
   }
 
   // 순서와 무관하게 논문 내용이 같은지 비교하기 위한 서명
