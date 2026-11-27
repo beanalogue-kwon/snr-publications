@@ -20,6 +20,7 @@
     }
     *{box-sizing:border-box}
     html,body{margin:0;padding:0}
+    [hidden]{display:none !important}
     body{
       background:var(--bg);
       color:var(--ink);
@@ -100,6 +101,26 @@
       border:1px solid var(--line);background:var(--bg);border-radius:10px;
       padding:10px 12px;font:inherit;color:var(--ink);cursor:pointer;
     }
+    .mini-filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+    .mini-filters label{
+      display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);font-weight:600;
+    }
+    .mini-filters select{
+      border:1px solid var(--line);background:var(--bg);border-radius:9px;
+      padding:6px 9px;font:inherit;font-size:13px;color:var(--ink);cursor:pointer;
+    }
+
+    /* 보기 전환 (카드 / 리스트) */
+    .viewtoggle{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}
+    .viewtoggle button{
+      border:0;background:transparent;font:inherit;font-size:13px;font-weight:650;color:var(--muted);
+      padding:10px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;
+    }
+    .viewtoggle button + button{border-left:1px solid var(--line)}
+    .viewtoggle button[aria-pressed="true"]{background:var(--navy);color:#fff}
+    .viewtoggle button:hover{color:var(--navy)}
+    .viewtoggle button[aria-pressed="true"]:hover{color:#fff}
+
     .chip-group{margin-top:14px}
     .chip-group .legend{
       font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
@@ -116,6 +137,23 @@
     .chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
     .chip[aria-pressed="true"] .n{color:rgba(255,255,255,.7)}
     .chip.tag[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#22190b}
+    .chip.type[aria-pressed="true"]{background:var(--navy-soft);border-color:var(--navy-soft);color:#fff}
+
+    /* 주제 · 연구 형식 접기/펼치기 */
+    .adv{margin-top:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg-alt)}
+    .adv > summary{
+      list-style:none;cursor:pointer;padding:9px 14px;font-size:13px;font-weight:700;color:var(--navy);
+      display:flex;align-items:center;gap:8px;
+    }
+    .adv > summary::-webkit-details-marker{display:none}
+    .adv > summary::after{content:"▾";margin-left:auto;color:var(--muted);transition:transform .15s}
+    .adv[open] > summary::after{transform:rotate(180deg)}
+    .adv > summary .on{
+      font-weight:600;color:var(--gold);background:#fff;border:1px solid var(--gold-light);
+      border-radius:999px;padding:1px 8px;font-size:11.5px;
+    }
+    .advbody{padding:2px 14px 14px;border-top:1px solid var(--line)}
+    .advbody .chip-group:first-child{margin-top:12px}
 
     /* ---------- result bar ---------- */
     .resultbar{
@@ -149,7 +187,7 @@
     .badge.idx-ssci{background:#eef2fb;color:#334a8f;border-color:#d9e2f6}
     .badge.idx-esci{background:#f1f4f8;color:#42566e;border-color:#e0e7ef}
     .badge.idx-kci{background:#fbf2e6;color:#8a5a12;border-color:#f0e0c6}
-    .badge.idx-check{background:#f6f7f8;color:#6b7785;border-color:#e5e8ec}
+    .badge.idx-scopus{background:#eef7f1;color:#1d6b3f;border-color:#d3ebdc}
     .badge.role{background:#f4f0e8;color:#6b5424;border-color:#e8dfcd}
     .badge.role.lead{background:#fbeee9;color:#8d3b1c;border-color:#f2d9cf}
 
@@ -162,6 +200,13 @@
     .meta{margin:0;font-size:12.5px;color:#5b6873;font-style:italic}
     .meta .dot{font-style:normal;color:#c3c9d1;margin:0 6px}
 
+    .tagline{display:flex;flex-wrap:wrap;gap:5px;margin:0}
+    .tagpill{
+      font-size:11.5px;color:#5b6873;background:var(--bg-alt);border:1px solid var(--line);
+      border-radius:999px;padding:2px 8px;cursor:pointer;font-family:inherit;
+    }
+    .tagpill:hover{border-color:var(--gold);color:var(--navy)}
+
     .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:10px}
     .btn{
       display:inline-flex;align-items:center;gap:6px;border-radius:9px;padding:8px 12px;
@@ -173,7 +218,59 @@
     .btn.primary:hover{background:var(--navy-soft);border-color:var(--navy-soft)}
     .btn.ghost{color:var(--muted)}
     .btn.ghost:hover{color:var(--navy)}
+    .btn.abs-toggle{border-color:var(--gold-light);color:#7a5c22;background:#fdfaf4}
+    .btn.abs-toggle:hover{border-color:var(--gold);background:#fbf4e7}
     .btn[disabled]{opacity:.5;cursor:default}
+
+    .abs{
+      margin:2px 0 0;padding:11px 13px;border-radius:10px;background:var(--bg-alt);
+      border:1px solid var(--line);font-size:13px;line-height:1.65;color:#3d4853;
+      white-space:pre-line;
+    }
+    .abs .abslabel{
+      display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+      color:var(--muted);font-weight:700;margin-bottom:4px;white-space:normal;
+    }
+
+    /* ---------- list view ---------- */
+    .rows{border:1px solid var(--line);border-radius:12px;background:var(--bg);overflow:hidden}
+    .row{border-top:1px solid var(--line)}
+    .row:first-child{border-top:0}
+    .rowhead{
+      display:grid;grid-template-columns:58px 1fr auto;gap:10px;align-items:center;
+      padding:10px 14px;cursor:pointer;transition:background .12s;
+    }
+    .rowhead:hover{background:var(--bg-alt)}
+    .ryear{
+      font-size:12.5px;font-weight:750;color:var(--navy);font-variant-numeric:tabular-nums;
+    }
+    .rmain{min-width:0}
+    .rtitle{
+      display:block;font-size:14px;font-weight:650;color:var(--navy);
+      white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    }
+    .rmeta{
+      display:block;font-size:12px;color:var(--muted);
+      white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    }
+    .rmeta .sep{color:#c3c9d1;margin:0 5px}
+    .rmeta .doi{color:#1a4f9c;text-decoration:none}
+    .rmeta .doi:hover{text-decoration:underline}
+    .rtail{display:flex;align-items:center;gap:6px}
+    .rtail .badge{font-size:11px;padding:2px 7px}
+    .rtail .hasabs{font-size:10.5px;color:#8a6a2f;background:#fdfaf4;border:1px solid var(--gold-light);border-radius:999px;padding:1px 6px}
+    .chev{color:var(--muted);font-size:12px;transition:transform .18s;display:inline-block}
+    .rowhead[aria-expanded="true"] .chev{transform:rotate(180deg)}
+    .rowbody{padding:0 14px 14px 82px;background:var(--bg)}
+    .rowbody .authors{margin:0 0 6px}
+    .rowbody .meta{margin:0 0 8px}
+    .rowbody .actions{padding-top:6px;margin-top:4px}
+    @media (max-width:640px){
+      .rowhead{grid-template-columns:46px 1fr auto;padding:9px 11px;gap:8px}
+      .rowbody{padding:0 11px 12px 11px}
+      .rtitle{white-space:normal;display:block;font-size:13.5px;line-height:1.4;max-height:2.8em;overflow:hidden}
+      .rmeta{white-space:normal}
+    }
 
     .more{display:flex;justify-content:center;margin:26px 0 10px}
     .more button{
@@ -194,13 +291,51 @@
     footer{
       margin-top:34px;border-top:1px solid var(--line);padding:18px 0 30px;
       font-size:12.5px;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;
+      align-items:center;
     }
+    footer button.adminlink{
+      background:none;border:0;padding:0;font:inherit;font-size:12.5px;color:var(--muted);
+      cursor:pointer;text-decoration:underline;text-underline-offset:3px;
+    }
+    footer button.adminlink:hover{color:var(--navy)}
+
     .toast{
       position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(14px);
       background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;
-      opacity:0;pointer-events:none;transition:all .22s;z-index:50;box-shadow:0 10px 30px rgba(15,35,64,.25);
+      opacity:0;pointer-events:none;transition:all .22s;z-index:80;box-shadow:0 10px 30px rgba(15,35,64,.25);
     }
     .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+    /* ---------- 관리자 모달 ---------- */
+    .modal{
+      position:fixed;inset:0;background:rgba(15,35,64,.45);z-index:70;
+      display:flex;align-items:flex-start;justify-content:center;padding:24px 14px;overflow:auto;
+    }
+    .modalbox{
+      background:#fff;border-radius:16px;width:100%;max-width:560px;box-shadow:0 24px 60px rgba(15,35,64,.28);
+      padding:20px 20px 18px;
+    }
+    .modalhead{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+    .modalhead h2{margin:0;font-size:18px;color:var(--navy)}
+    .modalhead .close{
+      margin-left:auto;background:none;border:0;font-size:18px;color:var(--muted);cursor:pointer;padding:4px 8px;
+    }
+    .adminform{display:flex;flex-direction:column;gap:10px}
+    .adminform label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:var(--muted)}
+    .adminform input,.adminform select,.adminform textarea{
+      border:1px solid var(--line);border-radius:9px;padding:9px 10px;font:inherit;font-size:14px;
+      color:var(--ink);background:#fff;width:100%;
+    }
+    .adminform input:focus,.adminform select:focus,.adminform textarea:focus{
+      outline:0;border-color:var(--gold);box-shadow:0 0 0 3px rgba(176,141,87,.14);
+    }
+    .adminform .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .adminform .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+    .adminmsg{font-size:12.5px;min-height:18px;color:var(--muted)}
+    .adminmsg.err{color:#b3352b;font-weight:600}
+    .adminmsg.ok{color:#1d6b3f;font-weight:600}
+    .modalfoot{display:flex;gap:8px;justify-content:flex-end;margin-top:4px}
+    .modalfoot .btn{padding:9px 18px}
 
     @media (max-width:720px){
       .hero{padding:26px 0 24px}
@@ -208,6 +343,7 @@
       .stats{grid-template-columns:repeat(2,1fr);margin-top:-16px}
       .stat .value{font-size:23px}
       .wrap{padding:0 16px}
+      .viewtoggle button{padding:9px 11px;font-size:12.5px}
     }
     @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
@@ -220,11 +356,13 @@
     body.embed .stat .label{font-size:10px}
     body.embed .stat .hint{display:none}
     body.embed .controls{padding:4px 0 6px}
-    body.embed .chip-group.taggroup{display:none}
+    body.embed .mini-filters{margin-top:8px}
     body.embed .legend{margin:4px 0 4px}
     body.embed .card{padding:12px 14px}
     body.embed .card .title{font-size:14px}
+    body.embed .resultbar{margin:12px 0 10px;padding-top:10px}
     body.embed footer{display:none}
+    body.embed .modal{display:none !important}
   </style>
 </head>
 <body>
@@ -249,7 +387,7 @@
     <div class="search-row">
       <label class="search">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
-        <input id="q" type="search" placeholder="제목 · 저자 · 저널 · 주제어 검색 (예: hwa-byung, frailty)" autocomplete="off" aria-label="검색어">
+        <input id="q" type="search" placeholder="제목 · 저자 · 저널 · 초록 검색 (예: hwa-byung, frailty)" autocomplete="off" aria-label="검색어">
       </label>
       <select id="sort" class="sort" aria-label="정렬 기준">
         <option value="year-desc">최신순</option>
@@ -257,16 +395,46 @@
         <option value="journal">저널명순</option>
         <option value="title">제목순</option>
       </select>
+      <div class="viewtoggle" role="group" aria-label="보기 방식">
+        <button type="button" id="vCard" aria-pressed="true" data-view="card">▦ 카드</button>
+        <button type="button" id="vList" aria-pressed="false" data-view="list">☰ 리스트</button>
+      </div>
+    </div>
+
+    <div class="mini-filters">
+      <label>색인
+        <select id="fIndex" aria-label="색인 구분 필터">
+          <option value="all">전체</option>
+        </select>
+      </label>
+      <label>역할
+        <select id="fRole" aria-label="저자 역할 필터">
+          <option value="all">전체</option>
+          <option value="first">제1저자</option>
+          <option value="corr">교신저자</option>
+          <option value="co">공저자</option>
+        </select>
+      </label>
     </div>
 
     <div class="chip-group">
       <p class="legend">연도</p>
       <div class="chips" id="yearChips"></div>
     </div>
-    <div class="chip-group taggroup">
-      <p class="legend">연구 분야</p>
-      <div class="chips" id="tagChips"></div>
-    </div>
+
+    <details class="adv" id="adv" open>
+      <summary>주제 · 연구 형식 필터 <span class="on" id="advOn" hidden></span></summary>
+      <div class="advbody">
+        <div class="chip-group">
+          <p class="legend">연구 형식</p>
+          <div class="chips" id="typeChips"></div>
+        </div>
+        <div class="chip-group">
+          <p class="legend">주제</p>
+          <div class="chips" id="tagChips"></div>
+        </div>
+      </div>
+    </details>
   </section>
 
   <div class="resultbar">
@@ -283,23 +451,116 @@
   <footer>
     <span>S&amp;R Lab · Dong-eui University College of Korean Medicine</span>
     <span id="updated"></span>
-    <a class="adminlink" id="adminLink" target="_blank" rel="noopener noreferrer"
-       href="https://script.google.com/macros/s/AKfycbzCEXlQZ6hlJD2M0fFkerd95taP5P28uywlU30Og3uY5Cm1L-IMNjUQLyN57FgESbXK/exec"
-       title="관리자: 논문 직접 추가 (Apps Script 웹앱)">⚙ 관리자 논문 추가</a>
+    <button type="button" class="adminlink" id="adminOpen" title="관리자: 논문 직접 추가">⚙ 관리자</button>
   </footer>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<!-- 관리자 논문 추가 (Apps Script JSON API) -->
+<div class="modal" id="adminModal" hidden>
+  <div class="modalbox" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+    <div class="modalhead">
+      <h2 id="adminTitle">논문 추가</h2>
+      <button type="button" class="close" id="adminClose" aria-label="닫기">✕</button>
+    </div>
+    <form class="adminform" id="adminForm" autocomplete="off">
+      <label>관리자 키
+        <input id="aKey" type="password" required autocomplete="current-password">
+      </label>
+      <div class="row2">
+        <label>연도
+          <input id="aYear" type="number" min="1990" max="2100" step="1">
+        </label>
+        <label>색인 구분
+          <select id="aIndex">
+            <option value="KCI">KCI</option>
+            <option value="SCIE">SCIE</option>
+            <option value="SSCI">SSCI</option>
+            <option value="ESCI">ESCI</option>
+            <option value="Scopus">Scopus</option>
+            <option value="기타">기타</option>
+          </select>
+        </label>
+      </div>
+      <label>제목 (필수)
+        <input id="aTitle" type="text" required>
+      </label>
+      <label>저자
+        <input id="aAuthors" type="text" placeholder="Kwon CY, Lee J, Han Y">
+      </label>
+      <label>저널명
+        <input id="aJournal" type="text">
+      </label>
+      <div class="row3">
+        <label>권
+          <input id="aVolume" type="text">
+        </label>
+        <label>호
+          <input id="aIssue" type="text">
+        </label>
+        <label>쪽
+          <input id="aPages" type="text">
+        </label>
+      </div>
+      <label>DOI
+        <input id="aDoi" type="text" placeholder="10.xxxx/xxxxx">
+      </label>
+      <div class="row2">
+        <label>저자 역할
+          <select id="aRole">
+            <option value="제1저자">제1저자</option>
+            <option value="교신저자">교신저자</option>
+            <option value="제1저자·교신저자">제1저자·교신저자</option>
+            <option value="공저자">공저자</option>
+          </select>
+        </label>
+        <label>연구 형식
+          <select id="aType">
+            <option value="">(미지정)</option>
+            <option value="체계적 문헌고찰·메타분석">체계적 문헌고찰·메타분석</option>
+            <option value="임상시험·관찰연구">임상시험·관찰연구</option>
+            <option value="종설·정책·기타">종설·정책·기타</option>
+            <option value="프로토콜">프로토콜</option>
+            <option value="증례보고">증례보고</option>
+            <option value="기초·동물실험">기초·동물실험</option>
+          </select>
+        </label>
+      </div>
+      <label>연구 분야 태그
+        <input id="aTags" type="text" placeholder="화병·정신건강, 한의약 임상">
+      </label>
+      <label>초록 (선택)
+        <textarea id="aAbstract" rows="3"></textarea>
+      </label>
+      <div class="adminmsg" id="adminMsg"></div>
+      <div class="modalfoot">
+        <button type="button" class="btn ghost" id="adminCancel">취소</button>
+        <button type="submit" class="btn primary" id="adminSubmit">추가</button>
+      </div>
+    </form>
+  </div>
+</div>
+
 <script>
 (function () {
   'use strict';
 
-  var PAGE = 24;                // 한 번에 그리는 카드 수
+  var PAGE_CARD = 24;           // 카드 한 페이지
+  var PAGE_LIST = 60;           // 리스트 한 페이지
   var isSmallFrame = (window.innerWidth <= 900 && window.innerHeight <= 640);
-  if (isSmallFrame || /[?&]embed=1/.test(window.location.search)) { document.body.classList.add('embed'); }
+  var EMBED = isSmallFrame || /[?&]embed=1/.test(window.location.search);
+  if (EMBED) { document.body.classList.add('embed'); }
+
+  var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzCEXlQZ6hlJD2M0fFkerd95taP5P28uywlU30Og3uY5Cm1L-IMNjUQLyN57FgESbXK/exec';
+
   var data = null;              // 서버에서 받은 전체 데이터
-  var state = { q: '', year: 'all', tag: 'all', sort: 'year-desc', shown: PAGE };
+  var byId = {};                // id → 논문 (초록 지연 렌더용)
+  var state = {
+    q: '', year: 'all', tag: 'all', type: 'all', index: 'all', role: 'all',
+    sort: 'year-desc', shown: 0, view: 'card'
+  };
+  state.shown = PAGE_CARD;
 
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) {
@@ -307,6 +568,13 @@
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   };
+
+  /* 보기 방식 기억 (localStorage 사용 불가 환경은 무시) */
+  try {
+    var savedView = window.localStorage.getItem('snrlab.view');
+    if (savedView === 'list' || savedView === 'card') state.view = savedView;
+  } catch (e) { /* ignore */ }
+  state.shown = (state.view === 'list' ? PAGE_LIST : PAGE_CARD);
 
   /* ---------- 데이터 로드 (정적 JSON + 구글 시트 CSV 실시간) ---------- */
   var STATIC_URL = './papers.json';
@@ -335,9 +603,11 @@
     if (payload.updatedAt) $('updated').textContent = '데이터 기준 ' + payload.updatedAt;
     if (data && signature(payload) === signature(data)) return;   // 내용 변화 없음 → 다시 그리지 않음
     data = payload;
+    byId = {};
+    (data.publications || []).forEach(function (p) { byId[p.id] = p; });
     paintStats();
-    paintChips();
-    syncChips();
+    paintFilters();
+    syncFilters();
     paint();
   }
 
@@ -346,7 +616,8 @@
     var pool = [];
     (p.publications || []).forEach(function (x) {
       pool.push([x.id, x.year, x.title, x.doi, x.indexType, x.role, x.journal, x.tags,
-                 x.authors, x.volume, x.issue, x.pages].join('|'));
+                 x.authors, x.volume, x.issue, x.pages, x.studyType,
+                 (x.abstract || '').length].join('|'));
     });
     pool.sort();
     var s = 0, t = pool.join('\n');
@@ -356,6 +627,7 @@
 
   function renderError(msg) {
     $('count').textContent = '데이터 없음';
+    $('list').className = 'cards';
     $('list').innerHTML = '<div class="empty"><strong>논문 목록을 표시하지 못했습니다</strong>' + esc(msg) + '</div>';
   }
 
@@ -424,6 +696,8 @@
         volume: cell(row, 'volume'),
         issue: cell(row, 'issue'),
         pages: cell(row, 'pages'),
+        abstract: cell(row, 'abstract'),
+        studyType: cell(row, 'study_type') || cell(row, 'studyType'),
         note: cell(row, 'note')
       });
     }
@@ -431,27 +705,43 @@
   }
 
   /* ---------- 집계 ---------- */
+  var INDEX_ORDER = ['SCIE', 'SSCI', 'ESCI', 'KCI', 'Scopus', '기타'];
+
+  function idxKey(t) {
+    var s = String(t || '').toUpperCase();
+    if (!s) return '';
+    if (s.indexOf('SCIE') === 0 || s === 'SCI(E)') return 'SCIE';
+    if (s.indexOf('SSCI') === 0) return 'SSCI';
+    if (s.indexOf('ESCI') === 0) return 'ESCI';
+    if (s.indexOf('KCI') === 0) return 'KCI';
+    if (s.indexOf('SCOPUS') === 0) return 'Scopus';
+    return '기타';   // 확인필요·미상·기타 등 → 배지 미표시
+  }
+
   function buildPayload(pubs) {
     pubs.sort(function (a, b) {
       return (b.year || 0) - (a.year || 0) || String(a.title).localeCompare(String(b.title));
     });
 
     var thisYear = new Date().getFullYear();
-    var summary = { total: pubs.length, scie: 0, ssci: 0, esci: 0, kci: 0, etc: 0, thisYear: 0, firstAuthor: 0, corresponding: 0, scieSSCI: 0 };
-    var tagCount = {}, years = {};
+    var summary = { total: pubs.length, scie: 0, ssci: 0, esci: 0, kci: 0, etc: 0, thisYear: 0, firstAuthor: 0, corresponding: 0, scieSSCI: 0, withAbstract: 0 };
+    var tagCount = {}, years = {}, typeCount = {}, indexCount = {};
 
     pubs.forEach(function (p) {
-      var it = String(p.indexType || '').toUpperCase();
-      if (it.indexOf('SCIE') === 0) summary.scie++;
-      else if (it.indexOf('SSCI') === 0) summary.ssci++;
-      else if (it.indexOf('ESCI') === 0) summary.esci++;
-      else if (it.indexOf('KCI') === 0) summary.kci++;
+      var k = idxKey(p.indexType);
+      if (k === 'SCIE') summary.scie++;
+      else if (k === 'SSCI') summary.ssci++;
+      else if (k === 'ESCI') summary.esci++;
+      else if (k === 'KCI') summary.kci++;
       else summary.etc++;
+      if (k) indexCount[k] = (indexCount[k] || 0) + 1;
 
       if (p.year === thisYear) summary.thisYear++;
       if (String(p.role || '').indexOf('제1저자') >= 0) summary.firstAuthor++;
       if (String(p.role || '').indexOf('교신') >= 0) summary.corresponding++;
       if (p.year) years[p.year] = (years[p.year] || 0) + 1;
+      if (p.abstract) summary.withAbstract++;
+      if (p.studyType) typeCount[p.studyType] = (typeCount[p.studyType] || 0) + 1;
 
       String(p.tags || '').split(',').forEach(function (t) {
         t = t.trim();
@@ -468,6 +758,10 @@
         .map(function (y) { return { year: y, count: years[y] }; }),
       tags: Object.keys(tagCount).sort(function (a, b) { return tagCount[b] - tagCount[a]; })
         .map(function (t) { return { tag: t, count: tagCount[t] }; }),
+      studyTypes: Object.keys(typeCount).sort(function (a, b) { return typeCount[b] - typeCount[a]; })
+        .map(function (t) { return { type: t, count: typeCount[t] }; }),
+      indexTypes: INDEX_ORDER.filter(function (k) { return indexCount[k]; })
+        .map(function (k) { return { type: k, count: indexCount[k] }; }),
       publications: pubs
     };
   }
@@ -506,12 +800,19 @@
   }
 
   /* ---------- 필터 칩 ---------- */
-  function paintChips() {
+  function paintFilters() {
     var yWrap = $('yearChips');
     yWrap.innerHTML = '';
     yWrap.appendChild(chip('전체', 'all', 'year', true));
     (data.years || []).forEach(function (y) {
       yWrap.appendChild(chip(y.year + '년', String(y.year), 'year', false, y.count));
+    });
+
+    var tyWrap = $('typeChips');
+    tyWrap.innerHTML = '';
+    tyWrap.appendChild(chip('전체', 'all', 'type', true));
+    (data.studyTypes || []).forEach(function (t) {
+      tyWrap.appendChild(chip(t.type, t.type, 'type', false, t.count));
     });
 
     var tWrap = $('tagChips');
@@ -520,40 +821,93 @@
     (data.tags || []).forEach(function (t) {
       tWrap.appendChild(chip(t.tag, t.tag, 'tag', false, t.count));
     });
+
+    // 색인 드롭다운 (확인필요·미상은 '기타'로 묶임)
+    var sel = $('fIndex');
+    var counts = {};
+    (data.indexTypes || []).forEach(function (x) { counts[x.type] = x.count; });
+    if (!Object.keys(counts).length) {
+      (data.publications || []).forEach(function (p) {
+        var k = idxKey(p.indexType);
+        if (k) counts[k] = (counts[k] || 0) + 1;
+      });
+    }
+    var current = sel.value || 'all';
+    sel.innerHTML = '<option value="all">전체</option>';
+    INDEX_ORDER.forEach(function (k) {
+      if (!counts[k]) return;
+      var o = document.createElement('option');
+      o.value = k;
+      o.textContent = k + ' (' + counts[k] + ')';
+      sel.appendChild(o);
+    });
+    sel.value = (current === 'all' || counts[current]) ? current : 'all';
   }
 
   function chip(label, value, kind, active, count) {
     var b = document.createElement('button');
     b.type = 'button';
-    b.className = 'chip' + (kind === 'tag' ? ' tag' : '');
+    b.className = 'chip' + (kind === 'tag' ? ' tag' : '') + (kind === 'type' ? ' type' : '');
     b.setAttribute('aria-pressed', active ? 'true' : 'false');
     b.dataset.kind = kind;
     b.dataset.value = value;
     b.innerHTML = esc(label) + (count != null ? '<span class="n">' + count + '</span>' : '');
     b.addEventListener('click', function () {
       state[kind] = value;
-      state.shown = PAGE;
-      syncChips();
+      state.shown = pageSize();
+      syncFilters();
       paint();
     });
     return b;
   }
 
-  function syncChips() {
+  function syncFilters() {
     Array.prototype.forEach.call(document.querySelectorAll('.chip'), function (b) {
       var on = b.dataset.value === state[b.dataset.kind];
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
+    $('fIndex').value = state.index;
+    $('fRole').value = state.role;
+    $('vCard').setAttribute('aria-pressed', state.view === 'card' ? 'true' : 'false');
+    $('vList').setAttribute('aria-pressed', state.view === 'list' ? 'true' : 'false');
+
+    var on = [];
+    if (state.tag !== 'all') on.push(state.tag);
+    if (state.type !== 'all') on.push(state.type);
+    var badge = $('advOn');
+    if (on.length) { badge.hidden = false; badge.textContent = on.length + '개 적용'; }
+    else { badge.hidden = true; }
   }
 
   /* ---------- 필터링 / 정렬 ---------- */
+  function hasTag(p, tag) {
+    var hit = false;
+    String(p.tags || '').split(',').forEach(function (t) {
+      if (t.trim() === tag) hit = true;
+    });
+    return hit;
+  }
+
+  function roleMatch(role, key) {
+    var r = String(role || '');
+    if (key === 'first') return r.indexOf('제1저자') >= 0;
+    if (key === 'corr') return r.indexOf('교신') >= 0;
+    if (key === 'co') return r.trim() === '공저자';
+    return true;
+  }
+
+  function pageSize() { return state.view === 'list' ? PAGE_LIST : PAGE_CARD; }
+
   function filtered() {
     var q = state.q.trim().toLowerCase();
     var list = data.publications.filter(function (p) {
       if (state.year !== 'all' && String(p.year) !== state.year) return false;
-      if (state.tag !== 'all' && (p.tags || '').indexOf(state.tag) < 0) return false;
+      if (state.tag !== 'all' && !hasTag(p, state.tag)) return false;
+      if (state.type !== 'all' && String(p.studyType || '') !== state.type) return false;
+      if (state.index !== 'all' && idxKey(p.indexType) !== state.index) return false;
+      if (state.role !== 'all' && !roleMatch(p.role, state.role)) return false;
       if (!q) return true;
-      var hay = [p.title, p.authors, p.journal, p.tags, p.doi, String(p.year || '')].join(' ').toLowerCase();
+      var hay = [p.title, p.authors, p.journal, p.tags, p.doi, String(p.year || ''), p.studyType, p.abstract].join(' ').toLowerCase();
       return hay.indexOf(q) >= 0;
     });
 
@@ -574,70 +928,176 @@
 
     var listEl = $('list');
     if (!list.length) {
+      listEl.className = state.view === 'list' ? 'rows-host' : 'cards';
       listEl.innerHTML = '<div class="empty"><strong>조건에 맞는 논문이 없습니다</strong>검색어나 필터를 바꿔 보세요.</div>';
       $('moreWrap').hidden = true;
       return;
     }
 
     var slice = list.slice(0, state.shown);
-    listEl.innerHTML = slice.map(cardHTML).join('');
+    if (state.view === 'list') {
+      listEl.className = 'rows-host';
+      listEl.innerHTML = '<div class="rows">' + slice.map(rowHTML).join('') + '</div>';
+    } else {
+      listEl.className = 'cards';
+      listEl.innerHTML = slice.map(cardHTML).join('');
+    }
     $('moreWrap').hidden = list.length <= state.shown;
     $('more').textContent = '더 보기 (' + Math.max(0, list.length - state.shown) + '편)';
-    bindCopy();
   }
 
   function highlightKwon(authors) {
     var html = esc(authors || '');
     // Kwon CY / Kwon C-Y / Kwon Chan-Young 형태를 굵게
-    html = html.replace(/(Kwon\s*(?:C\s*[-‑]?\s*Y|Chan[-\s]?Young))/gi, '<strong>$1</strong>');
+    html = html.replace(/(Kwon\s*(?:C\s*[-\u2011]?\s*Y|Chan[-\s]?Young))/gi, '<strong>$1</strong>');
     return html;
   }
 
-  function idxClass(t) {
-    var s = String(t || '').toUpperCase();
-    if (s.indexOf('SCIE') === 0) return 'idx-scie';
-    if (s.indexOf('SSCI') === 0) return 'idx-ssci';
-    if (s.indexOf('ESCI') === 0) return 'idx-esci';
-    if (s.indexOf('KCI') === 0) return 'idx-kci';
-    return 'idx-check';
+  function idxClass(k) {
+    if (k === 'SCIE') return 'idx-scie';
+    if (k === 'SSCI') return 'idx-ssci';
+    if (k === 'ESCI') return 'idx-esci';
+    if (k === 'KCI') return 'idx-kci';
+    if (k === 'Scopus') return 'idx-scopus';
+    return '';
+  }
+
+  // 색인이 명확한 경우에만 배지 (확인필요·미상·기타·빈값은 표시하지 않음)
+  function indexBadge(p) {
+    var k = idxKey(p.indexType);
+    if (!k || k === '기타') return '';
+    return '<span class="badge ' + idxClass(k) + '">' + esc(k) + '</span>';
   }
 
   function roleClass(r) {
     return /제1저자/.test(r || '') ? 'role lead' : 'role';
   }
 
-  function cardHTML(p) {
-    var badges = '<span class="badge year">' + (p.year || '–') + '</span>';
-    if (p.indexType) {
-      badges += '<span class="badge ' + idxClass(p.indexType) + '">' + esc(p.indexType) + '</span>';
-    }
-    if (p.role && p.role !== '공저자') {
-      badges += '<span class="badge ' + roleClass(p.role) + '">' + esc(p.role) + '</span>';
-    }
+  function tagPills(p) {
+    var parts = String(p.tags || '').split(',').map(function (t) { return t.trim(); }).filter(Boolean);
+    if (!parts.length) return '';
+    return '<p class="tagline">' + parts.map(function (t) {
+      return '<button type="button" class="tagpill js-tag" data-tag="' + esc(t) + '" title="이 주제만 보기">' + esc(t) + '</button>';
+    }).join('') + '</p>';
+  }
 
+  function metaText(p) {
     var meta = esc(p.journal || '');
     var tail = '';
     if (p.volume) tail += p.volume;
     if (p.issue) tail += '(' + p.issue + ')';
     if (p.pages) tail += (tail ? ':' : '') + p.pages;
     if (tail) meta += '<span class="dot">·</span>' + esc(tail);
+    return meta;
+  }
 
-    var doiBtn = p.url
-      ? '<a class="btn primary" href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer">DOI 원문 ↗</a>'
-      : '<a class="btn primary" href="https://scholar.google.com/scholar?q=' + encodeURIComponent(p.title || '') +
-        '" target="_blank" rel="noopener noreferrer">원문 검색 ↗</a>';
+  function doiBtn(p, cls) {
+    if (p.url) {
+      return '<a class="btn ' + (cls || 'primary') + '" href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer">DOI 원문 ↗</a>';
+    }
+    return '<a class="btn ' + (cls || 'primary') + '" href="https://scholar.google.com/scholar?q=' + encodeURIComponent(p.title || '') +
+      '" target="_blank" rel="noopener noreferrer">원문 검색 ↗</a>';
+  }
+
+  function cardHTML(p) {
+    var badges = '<span class="badge year">' + (p.year || '–') + '</span>';
+    badges += indexBadge(p);
+    if (p.role && p.role !== '공저자') {
+      badges += '<span class="badge ' + roleClass(p.role) + '">' + esc(p.role) + '</span>';
+    }
+
+    var absBtn = p.abstract
+      ? '<button class="btn abs-toggle js-abs" type="button" data-id="' + esc(p.id) + '" aria-expanded="false">초록 보기 ▾</button>'
+      : '';
 
     return '' +
       '<article class="card">' +
         '<div class="badges">' + badges + '</div>' +
         '<h3 class="title">' + esc(p.title) + '</h3>' +
         '<p class="authors">' + highlightKwon(p.authors) + '</p>' +
-        '<p class="meta">' + meta + '</p>' +
+        '<p class="meta">' + metaText(p) + '</p>' +
+        tagPills(p) +
         '<div class="actions">' +
-          doiBtn +
-          '<button class="btn ghost copy" type="button" data-id="' + esc(p.id) + '">인용 복사</button>' +
+          doiBtn(p) +
+          '<button class="btn ghost js-copy" type="button" data-id="' + esc(p.id) + '">인용 복사</button>' +
+          absBtn +
         '</div>' +
+        '<div class="abs" data-abs="' + esc(p.id) + '" hidden></div>' +
       '</article>';
+  }
+
+  function rowHTML(p) {
+    var k = idxKey(p.indexType);
+    var badge = (k && k !== '기타') ? '<span class="badge ' + idxClass(k) + '">' + esc(k) + '</span>' : '';
+    var meta = esc(p.journal || '');
+    if (p.doi) {
+      meta += (meta ? '<span class="sep">·</span>' : '') +
+        '<a class="doi" href="https://doi.org/' + esc(p.doi) + '" target="_blank" rel="noopener noreferrer">' + esc(p.doi) + '</a>';
+    }
+
+    return '' +
+      '<div class="row" data-id="' + esc(p.id) + '">' +
+        '<div class="rowhead" role="button" tabindex="0" aria-expanded="false">' +
+          '<span class="ryear">' + (p.year || '–') + '</span>' +
+          '<span class="rmain">' +
+            '<span class="rtitle">' + esc(p.title) + '</span>' +
+            '<span class="rmeta">' + meta + '</span>' +
+          '</span>' +
+          '<span class="rtail">' + badge + (p.abstract ? '<span class="hasabs">초록</span>' : '') + '<span class="chev">▾</span></span>' +
+        '</div>' +
+        '<div class="rowbody" hidden>' +
+          '<p class="authors">' + highlightKwon(p.authors) + '</p>' +
+          '<p class="meta">' + metaText(p) + '</p>' +
+          tagPills(p) +
+          '<div class="abs" data-abs="' + esc(p.id) + '" hidden></div>' +
+          '<div class="actions">' +
+            doiBtn(p, 'primary') +
+            '<button class="btn ghost js-copy" type="button" data-id="' + esc(p.id) + '">인용 복사</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+  }
+
+  /* ---------- 초록 / 행 펼치기 ---------- */
+  function fillAbs(box, id) {
+    if (!box || box.dataset.filled === '1') return;
+    var p = byId[id];
+    if (!p || !p.abstract) return;
+    var label = document.createElement('span');
+    label.className = 'abslabel';
+    label.textContent = 'Abstract';
+    var body = document.createElement('span');
+    body.textContent = p.abstract;
+    box.appendChild(label);
+    box.appendChild(body);
+    box.dataset.filled = '1';
+  }
+
+  function toggleAbs(btn) {
+    var id = btn.dataset.id;
+    var card = btn.closest('.card') || btn.closest('.rowbody');
+    if (!card) return;
+    var box = card.querySelector('.abs[data-abs="' + id + '"]');
+    if (!box) return;
+    var open = !box.hidden;
+    if (!open) fillAbs(box, id);
+    box.hidden = open;
+    btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+    btn.textContent = open ? '초록 보기 ▾' : '초록 접기 ▴';
+  }
+
+  function toggleRow(head) {
+    var row = head.closest('.row');
+    if (!row) return;
+    var body = row.querySelector('.rowbody');
+    if (!body) return;
+    var open = !body.hidden;
+    if (!open) {
+      var box = body.querySelector('.abs');
+      if (box) { fillAbs(box, box.dataset.abs); box.hidden = false; }
+    }
+    body.hidden = open;
+    head.setAttribute('aria-expanded', open ? 'false' : 'true');
   }
 
   /* ---------- 인용 복사 ---------- */
@@ -653,17 +1113,6 @@
     if (tail) s += ';' + tail;
     if (p.doi) s += '. https://doi.org/' + p.doi;
     return s;
-  }
-
-  function bindCopy() {
-    Array.prototype.forEach.call(document.querySelectorAll('.copy'), function (btn) {
-      btn.addEventListener('click', function () {
-        var id = btn.dataset.id;
-        var p = (data.publications || []).filter(function (x) { return x.id === id; })[0];
-        if (!p) return;
-        copyText(citationOf(p), btn);
-      });
-    });
   }
 
   function copyText(text, btn) {
@@ -710,23 +1159,207 @@
     clearTimeout(qTimer);
     var v = e.target.value;
     qTimer = setTimeout(function () {
-      state.q = v; state.shown = PAGE; paint();
+      state.q = v; state.shown = pageSize(); paint();
     }, 160);
   });
 
   $('sort').addEventListener('change', function (e) {
-    state.sort = e.target.value; state.shown = PAGE; paint();
+    state.sort = e.target.value; state.shown = pageSize(); paint();
   });
 
+  $('fIndex').addEventListener('change', function (e) {
+    state.index = e.target.value; state.shown = pageSize(); paint();
+  });
+
+  $('fRole').addEventListener('change', function (e) {
+    state.role = e.target.value; state.shown = pageSize(); paint();
+  });
+
+  $('vCard').addEventListener('click', function () { setView('card'); });
+  $('vList').addEventListener('click', function () { setView('list'); });
+
+  function setView(v) {
+    if (state.view === v) return;
+    state.view = v;
+    state.shown = pageSize();
+    try { window.localStorage.setItem('snrlab.view', v); } catch (e) { /* ignore */ }
+    syncFilters();
+    paint();
+  }
+
   $('reset').addEventListener('click', function () {
-    state = { q: '', year: 'all', tag: 'all', sort: 'year-desc', shown: PAGE };
+    state.q = ''; state.year = 'all'; state.tag = 'all'; state.type = 'all';
+    state.index = 'all'; state.role = 'all'; state.sort = 'year-desc';
+    state.shown = pageSize();
     $('q').value = ''; $('sort').value = 'year-desc';
-    syncChips(); paint();
+    syncFilters(); paint();
   });
 
   $('more').addEventListener('click', function () {
-    state.shown += PAGE; paint();
+    state.shown += pageSize(); paint();
   });
+
+  /* 목록 안의 클릭 위임 (카드·리스트 공통) */
+  $('list').addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+
+    var absBtn = t.closest('.js-abs');
+    if (absBtn) { e.preventDefault(); toggleAbs(absBtn); return; }
+
+    var tagBtn = t.closest('.js-tag');
+    if (tagBtn) {
+      e.preventDefault();
+      state.tag = tagBtn.dataset.tag; state.shown = pageSize();
+      syncFilters(); paint();
+      $('adv').open = true;
+      return;
+    }
+
+    var copyBtn = t.closest('.js-copy');
+    if (copyBtn) {
+      e.preventDefault();
+      var cp = byId[copyBtn.dataset.id];
+      if (cp) copyText(citationOf(cp), copyBtn);
+      return;
+    }
+
+    var head = t.closest('.rowhead');
+    if (head) { toggleRow(head); return; }
+  });
+
+  $('list').addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    var head = e.target && e.target.closest ? e.target.closest('.rowhead') : null;
+    if (head) { e.preventDefault(); toggleRow(head); }
+  });
+
+  /* ---------- 관리자 모달 (Apps Script JSON API) ---------- */
+  var modal = $('adminModal');
+
+  function openAdmin() {
+    $('adminMsg').textContent = '';
+    $('adminMsg').className = 'adminmsg';
+    modal.hidden = false;
+    $('aYear').value = new Date().getFullYear();
+    setTimeout(function () { try { $('aKey').focus(); } catch (e) {} }, 30);
+  }
+  function closeAdmin() { modal.hidden = true; }
+
+  $('adminOpen').addEventListener('click', openAdmin);
+  $('adminClose').addEventListener('click', closeAdmin);
+  $('adminCancel').addEventListener('click', closeAdmin);
+  modal.addEventListener('click', function (e) { if (e.target === modal) closeAdmin(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !modal.hidden) closeAdmin();
+  });
+
+  function adminMsg(text, kind) {
+    var el = $('adminMsg');
+    el.textContent = text;
+    el.className = 'adminmsg' + (kind ? ' ' + kind : '');
+  }
+
+  $('adminForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var title = $('aTitle').value.trim();
+    var key = $('aKey').value;
+    if (!title) { adminMsg('제목은 필수입니다.', 'err'); $('aTitle').focus(); return; }
+    if (!key) { adminMsg('관리자 키를 입력하세요.', 'err'); $('aKey').focus(); return; }
+
+    var params = {
+      key: key,
+      year: $('aYear').value,
+      title: title,
+      authors: $('aAuthors').value,
+      journal: $('aJournal').value,
+      doi: $('aDoi').value,
+      index_type: $('aIndex').value,
+      role: $('aRole').value,
+      tags: $('aTags').value,
+      volume: $('aVolume').value,
+      issue: $('aIssue').value,
+      pages: $('aPages').value,
+      abstract: $('aAbstract').value,
+      study_type: $('aType').value
+    };
+
+    var btn = $('adminSubmit');
+    btn.disabled = true;
+    btn.textContent = '추가 중…';
+    adminMsg('');
+
+    callAddPaper(params, function (res) {
+      btn.disabled = false;
+      btn.textContent = '추가';
+      if (res && res.ok) {
+        adminMsg(res.message || '추가되었습니다.', 'ok');
+        toast(res.message || '논문을 추가했습니다');
+        $('aTitle').value = ''; $('aAuthors').value = ''; $('aJournal').value = '';
+        $('aDoi').value = ''; $('aVolume').value = ''; $('aIssue').value = '';
+        $('aPages').value = ''; $('aTags').value = ''; $('aAbstract').value = '';
+        setTimeout(closeAdmin, 900);
+        refreshFromSheet();
+        setTimeout(refreshFromSheet, 2500);
+      } else {
+        adminMsg((res && res.message) ? res.message : '추가하지 못했습니다. 잠시 후 다시 시도해 주세요.', 'err');
+      }
+    });
+  });
+
+  function qs(params) {
+    return Object.keys(params).map(function (k) {
+      return encodeURIComponent(k) + '=' + encodeURIComponent(params[k] == null ? '' : params[k]);
+    }).join('&');
+  }
+
+  // Apps Script doGet(?action=addPaper) 호출. CORS가 막히는 환경이면 JSONP로 재시도.
+  function callAddPaper(params, cb) {
+    var base = APPS_SCRIPT_URL + '?action=addPaper&' + qs(params);
+    var done = false;
+    function finish(res) { if (!done) { done = true; cb(res); } }
+
+    fetch(base + '&_=' + Date.now(), { credentials: 'omit', cache: 'no-store' })
+      .then(function (r) { return r.text(); })
+      .then(function (text) {
+        var res = parseJSON(text);
+        if (res) finish(res);
+        else jsonp(base, finish);
+      })
+      .catch(function () { jsonp(base, finish); });
+  }
+
+  function parseJSON(text) {
+    try {
+      var v = JSON.parse(text);
+      return (v && typeof v === 'object') ? v : null;
+    } catch (e) { return null; }
+  }
+
+  function jsonp(base, cb) {
+    var name = 'snrCb' + Math.floor(Math.random() * 1e9);
+    var script = document.createElement('script');
+    var finished = false;
+    function end() {
+      if (finished) return;
+      finished = true;
+      try { delete window[name]; } catch (e) { window[name] = undefined; }
+      if (script.parentNode) script.parentNode.removeChild(script);
+    }
+    window[name] = function (res) { end(); cb(res); };
+    script.onerror = function () {
+      end();
+      cb({ ok: false, message: '서버에 연결하지 못했습니다. 네트워크 상태를 확인해 주세요.' });
+    };
+    script.src = base + '&callback=' + name + '&_=' + Date.now();
+    document.body.appendChild(script);
+    setTimeout(function () {
+      if (!finished) { end(); cb({ ok: false, message: '서버 응답이 없습니다. 잠시 후 다시 시도해 주세요.' }); }
+    }, 20000);
+  }
+
+  /* ---------- 임베드 모드 초기 상태 ---------- */
+  if (EMBED) { $('adv').open = false; }
 
   boot();
 })();
