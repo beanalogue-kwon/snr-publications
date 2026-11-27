@@ -308,11 +308,11 @@
       .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   };
 
-  /* ---------- 데이터 로드 (정적 JSON + 구글 시트 실시간) ---------- */
+  /* ---------- 데이터 로드 (정적 JSON + 구글 시트 CSV 실시간) ---------- */
   var STATIC_URL = './papers.json';
   var SHEET_ID = '188NBAZY8oi-YnIA4gEXbbqdL1GH4oD7i4T6HU3rSa_w';
   var SHEET_URL = 'https://docs.google.com/spreadsheets/d/' + SHEET_ID +
-    '/gviz/tq?tqx=out:json&sheet=Publications';
+    '/gviz/tq?tqx=out:csv&sheet=Publications';   // 공개 읽기(링크 있는 모든 사용자)
 
   function boot() {
     fetch(STATIC_URL, { cache: 'no-store' })
@@ -331,8 +331,7 @@
 
   function onData(payload) {
     if (!isPayload(payload)) { renderError('데이터 형식이 올바르지 않습니다.'); return; }
-    var sig = signature(payload);
-    if (data && sig === signature(data)) return;   // 바뀐 내용 없음 → 다시 그리지 않음
+    if (data && signature(payload) === signature(data)) return;   // 내용 변화 없음 → 다시 그리지 않음
     data = payload;
     paintStats();
     paintChips();
@@ -341,14 +340,17 @@
     if (payload.updatedAt) $('updated').textContent = '데이터 기준 ' + payload.updatedAt;
   }
 
+  // 순서와 무관하게 논문 내용이 같은지 비교하기 위한 서명
   function signature(p) {
-    var s = 0, n = 0;
+    var pool = [];
     (p.publications || []).forEach(function (x) {
-      var t = [x.id, x.year, x.title, x.doi, x.indexType, x.role, x.journal, x.tags].join('|');
-      for (var i = 0; i < t.length; i++) s = (s * 31 + t.charCodeAt(i)) % 2147483647;
-      n++;
+      pool.push([x.id, x.year, x.title, x.doi, x.indexType, x.role, x.journal, x.tags,
+                 x.authors, x.volume, x.issue, x.pages].join('|'));
     });
-    return n + ':' + s;
+    pool.sort();
+    var s = 0, t = pool.join('\n');
+    for (var i = 0; i < t.length; i++) s = (s * 31 + t.charCodeAt(i)) % 2147483647;
+    return pool.length + ':' + s;
   }
 
   function renderError(msg) {
@@ -356,36 +358,54 @@
     $('list').innerHTML = '<div class="empty"><strong>논문 목록을 표시하지 못했습니다</strong>' + esc(msg) + '</div>';
   }
 
-  /* ---------- 구글 시트(gviz) 실시간 갱신 ---------- */
+  /* ---------- 구글 시트(CSV) 실시간 갱신 ---------- */
   function refreshFromSheet() {
     fetch(SHEET_URL, { credentials: 'omit', cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
-      .then(function (text) { onData(payloadFromGviz(parseGviz(text))); })
+      .then(function (text) { onData(payloadFromCSV(text)); })
       .catch(function () { /* 시트를 읽지 못하면 정적 papers.json 그대로 유지 */ });
   }
 
-  function parseGviz(text) {
-    var start = text.indexOf('{');
-    var end = text.lastIndexOf('}');
-    if (start < 0 || end <= start) throw new Error('시트 응답을 해석하지 못했습니다');
-    return JSON.parse(text.slice(start, end + 1));
+  function parseCSV(text) {
+    var rows = [], row = [], field = '', inQ = false, i = 0, ch;
+    if (text && text.charCodeAt(0) === 0xFEFF) text = text.slice(1);
+    for (; i < text.length; i++) {
+      ch = text[i];
+      if (inQ) {
+        if (ch === '"') {
+          if (text[i + 1] === '"') { field += '"'; i++; } else { inQ = false; }
+        } else { field += ch; }
+        continue;
+      }
+      if (ch === '"') { inQ = true; }
+      else if (ch === ',') { row.push(field); field = ''; }
+      else if (ch === '\r') { /* skip */ }
+      else if (ch === '\n') { row.push(field); rows.push(row); row = []; field = ''; }
+      else { field += ch; }
+    }
+    if (field !== '' || row.length) { row.push(field); rows.push(row); }
+    return rows;
   }
 
-  function payloadFromGviz(raw) {
-    var table = raw && raw.table;
-    if (!table || !table.cols || !table.rows) throw new Error('시트 데이터가 비어 있습니다');
-    var head = table.cols.map(function (c) { return String((c && (c.label || c.id)) || '').trim(); });
+  function payloadFromCSV(text) {
+    var rows = parseCSV(text);
+    if (rows.length < 2) throw new Error('시트 데이터가 비어 있습니다');
+    var head = rows[0].map(function (h) { return String(h).trim(); });
+    var idx = {};
+    head.forEach(function (h, i) { if (h) idx[h] = i; });
+
     function cell(row, key) {
-      var i = head.indexOf(key);
-      if (i < 0 || !row.c || !row.c[i]) return '';
-      var v = row.c[i].v;
+      var i = idx[key];
+      if (i === undefined) return '';
+      var v = row[i];
       return (v === null || v === undefined) ? '' : String(v).trim();
     }
 
     var pubs = [];
-    table.rows.forEach(function (row) {
+    for (var r = 1; r < rows.length; r++) {
+      var row = rows[r];
       var title = cell(row, 'title');
-      if (!title) return;
+      if (!title) continue;
       var y = parseInt(cell(row, 'year'), 10);
       var doi = cell(row, 'doi');
       pubs.push({
@@ -405,8 +425,12 @@
         pages: cell(row, 'pages'),
         note: cell(row, 'note')
       });
-    });
+    }
+    return buildPayload(pubs);
+  }
 
+  /* ---------- 집계 ---------- */
+  function buildPayload(pubs) {
     pubs.sort(function (a, b) {
       return (b.year || 0) - (a.year || 0) || String(a.title).localeCompare(String(b.title));
     });
@@ -435,17 +459,14 @@
     });
     summary.scieSSCI = summary.scie + summary.ssci;
 
-    var yearList = Object.keys(years).map(Number).sort(function (a, b) { return b - a; })
-      .map(function (y) { return { year: y, count: years[y] }; });
-    var tagList = Object.keys(tagCount).sort(function (a, b) { return tagCount[b] - tagCount[a]; })
-      .map(function (t) { return { tag: t, count: tagCount[t] }; });
-
     return {
       ok: true,
       updatedAt: kstNow(),
       summary: summary,
-      years: yearList,
-      tags: tagList,
+      years: Object.keys(years).map(Number).sort(function (a, b) { return b - a; })
+        .map(function (y) { return { year: y, count: years[y] }; }),
+      tags: Object.keys(tagCount).sort(function (a, b) { return tagCount[b] - tagCount[a]; })
+        .map(function (t) { return { tag: t, count: tagCount[t] }; }),
       publications: pubs
     };
   }
