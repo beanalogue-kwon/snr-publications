@@ -16,7 +16,7 @@ Google Sites `Researches` 페이지(<https://sites.google.com/view/snr-lab/resea
 ## 데이터 흐름
 
 1. 페이지를 열면 같은 저장소의 `papers.json`을 먼저 읽어 즉시 목록을 그립니다.
-2. 이어서 구글 시트 `SNR_Publications_DB`(`Publications` 탭)의 공개 CSV 엔드포인트(`gviz/tq?tqx=out:csv`)를
+2. 이어서 구글 시트 `SNR_Publications_DB`(`Publications` 탭)의 공개 CSV 내보내기(`/export?format=csv&gid=0`)를
    `fetch(..., { credentials: 'omit' })`로 읽어, 시트 내용이 달라졌으면 화면을 갱신합니다.
    → 매주 월요일 Apps Script 자동 수집분과 관리자가 시트에 직접 추가한 논문이 새로 배포하지 않아도 반영됩니다.
 

@@ -311,8 +311,9 @@
   /* ---------- 데이터 로드 (정적 JSON + 구글 시트 CSV 실시간) ---------- */
   var STATIC_URL = './papers.json';
   var SHEET_ID = '188NBAZY8oi-YnIA4gEXbbqdL1GH4oD7i4T6HU3rSa_w';
-  var SHEET_URL = 'https://docs.google.com/spreadsheets/d/' + SHEET_ID +
-    '/gviz/tq?tqx=out:csv&sheet=Publications';   // 공개 읽기(링크 있는 모든 사용자)
+  // 공개 읽기(링크가 있는 모든 사용자) 시트의 CSV 내보내기.
+  // gviz CSV는 페이지 범위('212-223')·e-로케이터('e114046') 같은 텍스트 값을 비워 버려서 export를 씁니다.
+  var SHEET_URL = 'https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/export?format=csv&gid=0';
 
   function boot() {
     fetch(STATIC_URL, { cache: 'no-store' })
