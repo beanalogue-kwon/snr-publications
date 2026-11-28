@@ -1,6 +1,6 @@
 {
  "ok": true,
- "updatedAt": "2026-11-28 18:40",
+ "updatedAt": "2026-11-29 00:40",
  "summary": {
   "total": 236,
   "scie": 148,
@@ -13,7 +13,7 @@
   "corresponding": 106,
   "scieSSCI": 151,
   "withAbstract": 218,
-  "withVideo": 7
+  "withVideo": 10
  },
  "years": [
   {
@@ -489,7 +489,9 @@
    "pages": "103449",
    "note": "",
    "abstract": "In Korean medicine (KM), kidney deficiency represents age-related physiological decline theoretically linked to depression. However, its empirical predictive value in modern clinical frameworks remains underexplored. This study aimed to develop and validate a machine learning model predicting depression in middle-aged adults by integrating kidney deficiency with psychosocial variables. We analyzed baseline data from 1000 community-dwelling adults aged 50-65 from the Korean Medicine for Aging Cohort study. Depression was defined using the Geriatric Depression Scale Short Form (GDS-SF-K ≥ 5). Predictors included the kidney deficiency questionnaire (KDQ), psychosocial variables (social support), and demographics (BMI). Machine learning models were trained and selected using 5-fold cross-validation based on precision-recall area under the curve (PR-AUC). The final model was validated on an independent test set. Among participants (mean age 57.4 ± 4.2 years, 76.3% female), 164 (16.4%) met depression criteria. The optimal model was a multilayer perceptron incorporating KDQ total score, social support, and BMI. On the independent test set, this parsimonious model achieved ROC-AUC of 0.820 (95% CI: 0.752-0.879), PR-AUC of 0.521 (95% CI: 0.381-0.660), sensitivity of 0.673, and specificity of 0.757. Integrating standardized kidney deficiency assessment with key psychosocial factors provides a moderately accurate, parsimonious model for predicting depression. This study offers the first quantitative evidence for this KM construct's predictive utility, suggesting that integrative approaches considering systemic somatic decline and psychosocial health can enhance depression risk stratification in middle-aged adults.",
-   "studyType": "임상시험·관찰연구"
+   "studyType": "임상시험·관찰연구",
+   "youtubeKo": "https://youtube.com/shorts/LjNQgRRiPvI",
+   "youtubeEn": "https://youtube.com/shorts/YKAWjr8wlHA"
   },
   {
    "id": "SNRP013",
@@ -527,7 +529,9 @@
    "pages": "212-223",
    "note": "",
    "abstract": "Objectives: Researchers have traditionally viewed Hwa-byung (HB) as a culture-bound syndrome specific to Korea. However, no studies have examined how racial discrimination experienced by foreigners and naturalized citizens contributes to HB in Korea's increasingly multicultural society. The present study investigated how experiences of racial discrimination influence HB among foreigners and naturalized Korean citizens living in Korea and offers a new perspective on the concept of culture-bound syndromes. Methods: In June 2025, a web-based cross-sectional survey collected responses from 601 foreigners and naturalized citizens aged 19 years or older who had lived in Korea for at least one year. The analysis used multivariate binary logistic regression with HB presence as the dependent variable. Results: The overall prevalence of HB was 23.8%. Individuals who consistently experienced racial discrimination had 10.581-fold higher odds of HB (95% CI 1.920-58.308), representing the strongest association in the analysis. Poor subjective health status (OR = 2.602), higher HB trait scores (OR = 1.134), higher depression scores (OR = 1.147), and higher stress scores (OR = 1.130) also significantly increased the likelihood of HB. Conclusion: HB among foreigners and naturalized citizens residing in Korea shows preliminary associations with experiences of racial discrimination, raising the theoretical question of whether HB's etiological mechanism may extend beyond its original cultural context. The finding that those who consistently experience racial discrimination showed more than a 10-fold higher odds of HB presence represents a preliminary finding that warrants replication in larger samples.",
-   "studyType": "임상시험·관찰연구"
+   "studyType": "임상시험·관찰연구",
+   "youtubeKo": "https://youtube.com/shorts/9-_DNlv-B7I",
+   "youtubeEn": "https://youtube.com/shorts/FkyslB1JnGs"
   },
   {
    "id": "SNRP229",
@@ -565,7 +569,9 @@
    "pages": "103317",
    "note": "",
    "abstract": "BACKGROUND: Diaphragmatic breathing (DB) is widely used clinically, but a comprehensive synthesis of randomized controlled trial (RCT) evidence on its health effects is lacking. This systematic review evaluated the health effects of DB interventions in adults based on RCT evidence. METHODS: Six electronic databases were searched through January 2025 for RCTs comparing DB to control conditions in adults. Two reviewers independently selected studies, extracted data, and assessed risk of bias (Cochrane RoB 2). A narrative synthesis was performed due to substantial heterogeneity across studies. RESULTS: We included 48 RCTs. DB protocols were highly heterogeneous, with parameters varying widely in breathing frequency (2-10 breaths/min), session duration (3-45 min), and total duration (single session to 12 weeks). Methodological quality was a significant concern (only 2.12 % of outcomes low risk of bias). Consistent benefits were found for gastroesophageal reflux disease (GERD) (including reduced medication use), anxiety, post-COVID-19 syndrome, and gestational diabetes). In healthy adults, DB showed acute cardiovascular benefits. However, evidence was inconsistent for chronic obstructive pulmonary disease, and DB was less effective than standard care after cardiac surgery. Safety was underreported (18.75 % of studies), but no serious adverse events were noted. CONCLUSIONS: DB is a promising complementary therapy for specific conditions, including GERD, but the evidence base is constrained by methodologically weak and heterogeneous primary studies. Future research requires rigorous, standardized trial designs to establish its clinical value. Despite these limitations, DB is a low-cost, accessible, and apparently safe intervention for select conditions.",
-   "studyType": "체계적 문헌고찰·메타분석"
+   "studyType": "체계적 문헌고찰·메타분석",
+   "youtubeKo": "https://youtube.com/shorts/0k31muWY7z0",
+   "youtubeEn": "https://youtube.com/shorts/BADbfcKUkbY"
   },
   {
    "id": "SNRP005",
