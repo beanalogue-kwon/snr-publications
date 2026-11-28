@@ -1,6 +1,6 @@
 {
  "ok": true,
- "updatedAt": "2026-11-27 23:25",
+ "updatedAt": "2026-11-28 18:40",
  "summary": {
   "total": 236,
   "scie": 148,
@@ -13,7 +13,7 @@
   "corresponding": 106,
   "scieSSCI": 151,
   "withAbstract": 218,
-  "withVideo": 5
+  "withVideo": 7
  },
  "years": [
   {
@@ -236,7 +236,9 @@
    "pages": "337",
    "note": "",
    "abstract": "BACKGROUND: Informal caregivers of individuals with dementia experience substantial psychological and physical burdens, with bereavement marking a critical transition. However, the longitudinal trajectories of their emotional responses remain poorly understood within conventional psychiatric frameworks. This study aimed to systematically synthesize longitudinal evidence on the emotional changes experienced by informal dementia caregivers before and after bereavement. METHODS: A comprehensive search of MEDLINE and EMBASE was conducted to identify prospective observational studies assessing emotional changes in informal dementia caregivers. Eligible studies included at least two assessment points (one pre-bereavement) and a minimum follow-up of six months. The quality of the included studies was evaluated using the modified Newcastle-Ottawa Scale. RESULTS: The analysis of seven longitudinal studies confirmed that caregivers’ experiences follow complex, multidimensional trajectories. Emotional outcomes were mixed: complicated grief tended to alleviate, depression/anxiety were heterogeneous, and loneliness tended to worsen. Notably, a trend of increased long-term depression was observed in women. The divergent trajectories between psychological recovery and physical burden were evident: role burden and mental quality of life recovered, while physical quality of life and immune function declined. Protective factors included the cessation of caregiving burden and a pre-bereavement social network. CONCLUSION: These findings underscore that emotional adaptation is a multidimensional phenomenon requiring support strategies tailored to timing, gender, and individual resources. Strengthening protective factors in the pre-bereavement stage and addressing persistent physical burden in the long term are critical for effective preventive management.",
-   "studyType": "체계적 문헌고찰·메타분석"
+   "studyType": "체계적 문헌고찰·메타분석",
+   "youtubeKo": "https://youtube.com/shorts/n2P5LCepzQg",
+   "youtubeEn": "https://youtube.com/shorts/IJ-z4x6oAzQ"
   },
   {
    "id": "SNRP018",
@@ -331,7 +333,9 @@
    "pages": "113223",
    "note": "",
    "abstract": "Frailty, a clinical syndrome of multisystem decline and homeostatic vulnerability, is a critical public health priority. While the gut microbiome regulates immune and metabolic signaling, current evidence remains fragmented. We performed a metagenomic meta-analysis of 955 individuals from 28 independent cohorts across 24 countries to identify universal microbial signatures and develop a generalizable discriminative model. Frailty was determined using a Proxy Frailty Index based on the deficit accumulation model. Following refinement to isolate signatures from disease-specific dysbiosis, we used Firth's penalized regression for biomarker discovery and validated a Random Forest (RF) model via leave-one-study-out cross-validation. Shannon diversity exhibited a significant and sharp decline during the transition from robust to pre-frail states (p = 0.0006), manifesting at the earliest stages of physiological decline. We identified 16 microbial biomarkers characterized by the progressive attrition of core symbionts, such as Coprococcus eutactus, and the opportunistic expansion of pathobionts, including Enterococcus gallinarum. Sensitivity analysis in a healthy sub-cohort (n = 499) confirmed that these shifts occur independently of chronic clinical diagnoses and their associated confounding effects (p = 0.036). The 16-species RF model, predominantly driven by Collinsella massiliensis, achieved a corrected mean area under the receiver operating characteristic curve of 0.7572 across 5 eligible cohorts. Gut microbial restructuring is a sentinel biological hallmark of frailty that occurs independently of aging-related diseases. This study establishes a microbial signature broadly applicable across European and East Asian populations that serves as a high-fidelity, non-invasive metric for precision geriatric assessment.",
-   "studyType": "체계적 문헌고찰·메타분석"
+   "studyType": "체계적 문헌고찰·메타분석",
+   "youtubeKo": "https://youtube.com/shorts/Mxhfz2eeiY8",
+   "youtubeEn": "https://youtube.com/shorts/9mOP3Oo2Ggc"
   },
   {
    "id": "SNRP006",
