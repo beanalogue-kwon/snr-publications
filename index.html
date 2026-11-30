@@ -380,6 +380,66 @@
     }
     @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
+    /* ---------- 미니 도슨트 (작은 픽셀 안내 캐릭터 + 닫기 가능한 말풍선) ---------- */
+    .docent{
+      position:fixed;right:20px;bottom:18px;z-index:46;
+      display:flex;flex-direction:column;align-items:flex-end;gap:6px;
+      max-width:min(330px,calc(100vw - 32px));pointer-events:none;
+    }
+    .docent-bubble,.docent-face{pointer-events:auto}
+    .docent-bubble{
+      position:relative;background:var(--bg);border:1px solid var(--line);border-radius:14px;
+      box-shadow:0 2px 6px rgba(15,35,64,.08),0 14px 34px rgba(15,35,64,.14);
+      padding:11px 30px 11px 13px;font-size:13px;line-height:1.5;color:var(--ink);cursor:pointer;
+      animation:docentIn .34s ease-out both;
+      transition:border-color .15s, box-shadow .15s;
+    }
+    .docent-bubble:hover{border-color:var(--gold);box-shadow:0 2px 6px rgba(15,35,64,.1),0 16px 38px rgba(15,35,64,.18)}
+    .docent-bubble:focus-within{border-color:var(--gold)}
+    .docent-bubble::after{
+      content:"";position:absolute;right:15px;bottom:-6px;width:10px;height:10px;background:var(--bg);
+      border-right:1px solid var(--line);border-bottom:1px solid var(--line);transform:rotate(45deg);
+    }
+    .docent-bubble strong{color:var(--navy);font-weight:750}
+    .docent-text{margin:0}
+    .docent-cta{
+      margin-top:6px;border:0;background:none;padding:0;font:inherit;font-size:12.5px;font-weight:700;
+      color:var(--gold);cursor:pointer;display:block;text-align:left;line-height:1.4;
+    }
+    .docent-cta:hover{text-decoration:underline}
+    .docent-cta:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:4px}
+    .docent-x{
+      position:absolute;top:3px;right:3px;width:22px;height:22px;border:0;border-radius:50%;
+      background:none;color:var(--muted);font-size:12px;line-height:1;cursor:pointer;padding:0;
+    }
+    .docent-x:hover{background:var(--bg-alt);color:var(--ink)}
+    .docent-face{
+      width:60px;height:60px;border-radius:50%;border:1px solid rgba(176,141,87,.5);background:#F4F3EE;
+      box-shadow:0 2px 6px rgba(15,35,64,.08),0 10px 24px rgba(15,35,64,.14);
+      display:grid;place-items:center;padding:0;cursor:pointer;overflow:hidden;
+      animation:docentFloat 5.5s ease-in-out infinite;
+    }
+    .docent-face img{height:54px;width:auto;display:block;margin-top:4px}
+    .docent-face:hover{border-color:var(--gold);box-shadow:0 2px 6px rgba(15,35,64,.12),0 12px 28px rgba(15,35,64,.2)}
+    .docent-face:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+    .docent.on .docent-bubble{border-color:var(--gold);background:#fdfaf3}
+    .docent.on .docent-bubble::after{background:#fdfaf3;border-color:var(--gold)}
+    @keyframes docentIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+    @keyframes docentFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+    body.embed .docent{display:none !important}
+    @media (max-width:720px){
+      /* 모바일: 떠 있는 창 대신 결과줄 아래 제자리에 놓아 본문을 가리지 않는다 */
+      .docent{
+        position:static;max-width:none;margin:12px 0 2px;flex-direction:row-reverse;
+        align-items:center;justify-content:flex-end;gap:10px;pointer-events:auto;
+      }
+      .docent-bubble{flex:1 1 auto;animation:none;padding:9px 28px 9px 12px;font-size:12.5px}
+      .docent-bubble::after{display:none}
+      .docent-face{width:50px;height:50px;flex:0 0 auto;animation:none}
+      .docent-face img{height:45px;margin-top:4px}
+      .docent-cta{font-size:12px;margin-top:4px}
+    }
+
     /* ---------- 사이트(GSites) 임베드 모드: 작은 iframe에서도 목록이 보이도록 압축 ---------- */
     body.embed .hero{display:none}
     body.embed .wrap{padding:0 12px}
@@ -474,6 +534,18 @@
   <div class="resultbar">
     <strong id="count">불러오는 중…</strong>
     <button class="reset" id="reset" type="button">필터 초기화</button>
+  </div>
+
+  <!-- 미니 도슨트: 영상 쇼츠 안내 (닫기는 이번 세션 동안 기억) -->
+  <div class="docent" id="docent" hidden>
+    <div class="docent-bubble" id="docentBubble">
+      <button type="button" class="docent-x" id="docentClose" aria-label="도슨트 닫기" title="닫기">✕</button>
+      <p class="docent-text" id="docentText"></p>
+      <button type="button" class="docent-cta" id="docentCta"></button>
+    </div>
+    <button type="button" class="docent-face" id="docentFace" aria-label="미니 도슨트: 영상 있는 논문만 보기">
+      <img id="docentImg" alt="">
+    </button>
   </div>
 
   <main class="cards" id="list" aria-live="polite">
@@ -604,6 +676,9 @@
   if (EMBED) { document.body.classList.add('embed'); }
 
   var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzCEXlQZ6hlJD2M0fFkerd95taP5P28uywlU30Og3uY5Cm1L-IMNjUQLyN57FgESbXK/exec';
+
+  /* 미니 도슨트 캐릭터: 112px 픽셀 PNG를 인라인 data URI로 넣어 배포 파일을 늘리지 않는다 */
+  var DOCENT_IMG = 'data:image/png;base64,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';
 
   var data = null;              // 서버에서 받은 전체 데이터
   var byId = {};                // id → 논문 (초록 지연 렌더용)
@@ -1014,6 +1089,7 @@
 
   /* ---------- 렌더 ---------- */
   function paint() {
+    docentPaint();
     var list = filtered();
     $('count').textContent = list.length + '편' + (list.length !== data.publications.length ? ' (전체 ' + data.publications.length + '편)' : '');
 
@@ -1261,6 +1337,53 @@
     toastTimer = setTimeout(function () { el.classList.remove('show'); }, 1800);
   }
 
+  /* ---------- 미니 도슨트 ---------- */
+  var DOCENT_STORE = 'snrlab.docent';
+  var docentClosed = false;
+  var docentLoaded = false;
+  try { docentClosed = window.sessionStorage.getItem(DOCENT_STORE) === 'off'; } catch (e) { docentClosed = false; }
+
+  function docentCount() { return (data && data.summary && data.summary.withVideo) || 0; }
+
+  function docentPaint() {
+    var el = $('docent');
+    if (!el) return;
+    var n = docentCount();
+    if (EMBED || docentClosed || !n) { el.hidden = true; return; }
+    if (!docentLoaded) { $('docentImg').src = DOCENT_IMG; docentLoaded = true; }
+    el.hidden = false;
+    el.classList.toggle('on', !!state.video);
+
+    var txt = state.video
+      ? '지금 <strong>영상 있는 논문 ' + n + '편</strong>만 보고 있어요.'
+      : '논문 <strong>' + n + '편</strong>에 1분 해설 쇼츠가 있어요! 🎬';
+    var t = $('docentText');
+    if (t.innerHTML !== txt) t.innerHTML = txt;
+
+    var cta = state.video ? '← 다시 전체 논문 보기' : '🎬 영상 있는 논문만 보기 →';
+    var c = $('docentCta');
+    if (c.textContent !== cta) c.textContent = cta;
+
+    $('docentFace').setAttribute('aria-label', state.video
+      ? '미니 도슨트: 영상 필터를 끄고 전체 논문 보기'
+      : '미니 도슨트: 영상 있는 논문만 보기');
+  }
+
+  function docentToggle() {
+    state.video = !state.video;
+    state.shown = pageSize();
+    syncFilters();
+    paint();
+    var n = docentCount();
+    toast(state.video ? '영상 있는 논문 ' + n + '편만 표시합니다' : '전체 논문을 표시합니다');
+  }
+
+  function docentClose() {
+    docentClosed = true;
+    try { window.sessionStorage.setItem(DOCENT_STORE, 'off'); } catch (e) { /* ignore */ }
+    var el = $('docent'); if (el) el.hidden = true;
+  }
+
   /* ---------- 이벤트 ---------- */
   var qTimer = null;
   $('q').addEventListener('input', function (e) {
@@ -1307,6 +1430,18 @@
     state.video = !state.video;
     state.shown = pageSize();
     syncFilters(); paint();
+  });
+
+  /* 도슨트: 말풍선·캐릭터 클릭 → 영상 필터 켜기/끄기, ✕ → 이번 세션 동안 숨김 */
+  $('docentFace').addEventListener('click', docentToggle);
+  $('docentBubble').addEventListener('click', function (e) {
+    if (e.target && e.target.closest && e.target.closest('.docent-x')) return;
+    docentToggle();
+  });
+  $('docentClose').addEventListener('click', function (e) {
+    e.stopPropagation();
+    docentClose();
+    toast('도슨트를 닫았습니다');
   });
 
   $('more').addEventListener('click', function () {
