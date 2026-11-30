@@ -417,15 +417,14 @@
       width:60px;height:60px;border-radius:50%;border:1px solid rgba(176,141,87,.5);background:#F4F3EE;
       box-shadow:0 2px 6px rgba(15,35,64,.08),0 10px 24px rgba(15,35,64,.14);
       display:grid;place-items:center;padding:0;cursor:pointer;overflow:hidden;
-      animation:docentFloat 5.5s ease-in-out infinite;
+      transition:transform .18s ease, border-color .15s, box-shadow .15s;
     }
     .docent-face img{height:54px;width:auto;display:block;margin-top:4px}
-    .docent-face:hover{border-color:var(--gold);box-shadow:0 2px 6px rgba(15,35,64,.12),0 12px 28px rgba(15,35,64,.2)}
+    .docent-face:hover{transform:translateY(-2px);border-color:var(--gold);box-shadow:0 2px 6px rgba(15,35,64,.12),0 12px 28px rgba(15,35,64,.2)}
     .docent-face:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
     .docent.on .docent-bubble{border-color:var(--gold);background:#fdfaf3}
     .docent.on .docent-bubble::after{background:#fdfaf3;border-color:var(--gold)}
     @keyframes docentIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-    @keyframes docentFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
     body.embed .docent{display:none !important}
     @media (max-width:720px){
       /* 모바일: 떠 있는 창 대신 결과줄 아래 제자리에 놓아 본문을 가리지 않는다 */
@@ -435,7 +434,7 @@
       }
       .docent-bubble{flex:1 1 auto;animation:none;padding:9px 28px 9px 12px;font-size:12.5px}
       .docent-bubble::after{display:none}
-      .docent-face{width:50px;height:50px;flex:0 0 auto;animation:none}
+      .docent-face{width:50px;height:50px;flex:0 0 auto}
       .docent-face img{height:45px;margin-top:4px}
       .docent-cta{font-size:12px;margin-top:4px}
     }
