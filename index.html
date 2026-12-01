@@ -2,8 +2,17 @@
 <html lang="ko">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>S&amp;R Lab — Publications</title>
+  <meta name="theme-color" content="#0f2340">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="S&amp;R Lab 논문">
+  <meta name="application-name" content="S&amp;R Lab 논문">
+  <meta name="description" content="S&amp;R Lab 게재 논문 목록 — 검색·필터·해설 영상.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
   <style>
     :root{
       --navy:#0f2340;
@@ -57,6 +66,20 @@
       font-weight:700;
     }
     .hero .sub{margin:0;color:rgba(255,255,255,.78);font-size:14px}
+    /* PWA: 크롬이 설치를 제안할 때만 히어로 아래에 조용히 뜨는 '앱 설치' 칩 */
+    .install-btn{
+      margin-top:14px;display:inline-flex;align-items:center;gap:6px;
+      padding:7px 13px;border-radius:999px;
+      border:1px solid rgba(233,220,195,.45);background:rgba(255,255,255,.09);
+      color:var(--gold-light);font-family:inherit;font-size:12.5px;font-weight:650;letter-spacing:.01em;
+      cursor:pointer;transition:background .16s,border-color .16s,transform .16s;
+    }
+    .install-btn:hover{background:rgba(255,255,255,.16);border-color:var(--gold)}
+    .install-btn:active{transform:scale(.97)}
+    .install-btn:focus-visible{outline:2px solid var(--gold-light);outline-offset:2px}
+    .install-btn[hidden]{display:none}
+    body.embed .install-btn{display:none !important}
+    @media (max-width:520px){ .install-btn{margin-top:11px;padding:6px 12px;font-size:12px} }
 
     /* ---------- stats ---------- */
     .stats{
@@ -464,6 +487,7 @@
     <p class="eyebrow">Stress &amp; Resilience Lab · Dong-eui University</p>
     <h1>Publications</h1>
     <p class="sub">한의학과 현대 신경정신의학, 그리고 기술이 만나는 곳</p>
+    <button type="button" class="install-btn" id="installBtn" hidden>⤓ 앱 설치</button>
   </div>
 </header>
 
@@ -1723,6 +1747,40 @@
   if (EMBED) { $('adv').open = false; }
 
   boot();
+})();
+</script>
+<script>
+/* PWA: 설치형 앱(standalone) + 정적 셸 오프라인 캐시. 크롬이 설치를 제안할 때만 버튼을 띄운다. */
+(function () {
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').catch(function () {});
+    });
+  }
+  var btn = document.getElementById('installBtn');
+  if (!btn) return;
+  var deferred = null;
+  function isStandalone() {
+    try {
+      return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+    } catch (e) { return false; }
+  }
+  if (isStandalone()) { btn.hidden = true; return; }
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferred = e;
+    btn.hidden = false;
+  });
+  btn.addEventListener('click', function () {
+    if (!deferred) return;
+    var d = deferred;
+    deferred = null;
+    btn.disabled = true;
+    var done = function () { btn.hidden = true; btn.disabled = false; };
+    d.prompt();
+    if (d.userChoice && d.userChoice.then) d.userChoice.then(done, done); else done();
+  });
+  window.addEventListener('appinstalled', function () { deferred = null; btn.hidden = true; });
 })();
 </script>
 </body>
